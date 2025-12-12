@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frogbit_icon.png" alt="Frogbit Icon" width="128" height="128">
+</p>
+
 # Frogbit - Modern Text Processing Language and IDE
 
 A modern reimplementation of **Frogbit V1.01** (August 8, 1997) by Axiomatic Software.
