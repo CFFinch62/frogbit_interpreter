@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frogbit_icon.png" alt="Frogbit Icon" width="128" height="128">
+  <img src="Frogbit.png" alt="Frogbit Icon" width="200">
 </p>
 
 # Frogbit - Modern Text Processing Language and IDE
