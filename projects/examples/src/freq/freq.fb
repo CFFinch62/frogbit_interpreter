@@ -1,0 +1,53 @@
+
+// example: extract data from SAS tabular output
+
+// the data is written in comma-separated format
+
+input "freqtab.lis"
+
+do while someLeft input
+
+  // find the next table and extract the factors
+  skip lines until line matches " CONTROLLING FOR COUNTRY=~(country) SEX=~(sex) STAGE=~(stage)"
+  leave unless found
+
+  // find the table header line
+  skip lines until line matches " Frequency|~(rest)"
+  error "end of file - expecting 'Frequency' line" unless found
+
+  // extract the years from the table header line
+  set years=""
+  do while rest matches " ~(year)|~(rest)"
+    write year to years
+  loop
+
+  // skip dashes and read first line of counts
+  read
+  read
+
+  // process counts lines in table
+  do until line matches " Total~"
+
+    // extract age
+    error "age+counts line expected: '" line "'" unless line matches " ~(age) |~(rest)"
+
+    // extract the counts from the counts line
+    set counts=""
+    do while rest matches " ~(count) |~(rest)"
+      write count to counts
+    loop
+
+    // merge this table's data to the comma-delimited output
+    write years | "," | country | "," | sex | "," | stage | "," | age | "," | counts
+
+    // skip dashes and read next line of counts
+    read
+    read
+  loop
+
+  // comment out the next line to make the program run faster
+  refresh
+
+loop
+
+output "freqout.csv"

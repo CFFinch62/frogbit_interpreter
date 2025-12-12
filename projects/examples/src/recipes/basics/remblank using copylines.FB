@@ -1,0 +1,6 @@
+
+// remove blank lines
+
+input "data.in"
+
+copy lines where line<>""

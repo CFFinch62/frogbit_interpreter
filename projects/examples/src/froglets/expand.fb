@@ -1,0 +1,46 @@
+
+// froglet
+
+// control/shift E :- expand selected/previous word
+
+// input the definitions
+input "expand.txt" to defs
+
+do
+
+  // wait for the hot key
+  wait for key "ctrl+shift+E" minimised
+
+  // is there any selected text?
+  set isSelection=(selectedText<>"")
+
+  // if there is selected text, use it
+  if isSelection then
+    set txt=selectedText
+    // otherwise use the preceding text
+  else
+    set txt=beforeSelectedText
+  endif
+
+  // look up the last word of the text
+  set w=lastWord txt
+  set defn=defs@w
+
+  // if there was no definition show the user a '?'
+  if defn="" then
+    set newTxt=txt "?"
+    // otherwise insert the definition
+  else
+    set newTxt=(txt exceptLast w) (defn withAll "~" replacedBy "`r`n")
+    // .. '~'s in a definition are replaced by newlines
+  endif
+
+  // if there is selected text replace it
+  if isSelection then
+    set selectedText=newTxt
+    // other replace preceding text
+  else
+    set beforeSelectedText=newTxt
+  endif
+
+loop

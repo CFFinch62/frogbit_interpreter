@@ -1,0 +1,16 @@
+// Simple test of Frogbit dialog commands
+// Run this from the IDE to see if dialogs appear
+
+output "dialog_test_output.txt"
+
+write "Starting dialog test..."
+
+// This should pop up a text input dialog
+get input line prompt "What is your name?" into userName
+
+write "You entered: " userName
+
+// This should pop up a button choice dialog  
+choose button "OK" title "Test Complete"
+
+write "Dialog test finished!"

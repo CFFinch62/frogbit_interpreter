@@ -1,0 +1,22 @@
+
+// remove blanks and count lines with "test"
+
+input "data.in"
+
+set count=0
+for each line
+
+  if line<>"" then
+    write
+    if line contains "test" then
+      set count=count+1
+    endif
+  endif
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next
+
+write ""
+write "Count is " count

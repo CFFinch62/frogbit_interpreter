@@ -1,0 +1,13 @@
+Hello, chuck!
+chuck's favorite color is: Purple
+Skipped file selection.
+
+Running system command (ls -la)...
+Command completed!
+
+Starting background sleep command...
+Sleep started in background (not waiting)
+
+
+=== Demo Complete! ===
+Check demo_output.txt for results

@@ -1,0 +1,48 @@
+
+Network Traffic Report run 24-Jan-97 15:22
+
+Group A
+
+  FTP:   122849
+ HTTP:    18607
+ NTTP:    56408
+ SMTP:     5629
+
+Detailed Analysis
+
+       Valhalla   Utopia  Nirvana
+  FTP:    43332    54864    24653
+ HTTP:     8943     8922      742
+ NTTP:    53254      932     2222
+ SMTP:     4422      544      663
+
+Group B
+
+  FTP:   224098
+ HTTP:    18420
+ NTTP:    23165
+ SMTP:    12318
+
+Detailed Analysis
+
+           Ruby  Emerald Sapphire
+  FTP:    84432    48432    91234
+ HTTP:     7532     4455     6433
+ NTTP:    10244     5599     7322
+ SMTP:     1021     5424     5873
+
+Group C
+
+  FTP:   212282
+ HTTP:     7892
+ NTTP:   106399
+ SMTP:    80861
+
+Detailed Analysis
+
+            Elm    Larch      Ash
+  FTP:    87324    70725    54233
+ HTTP:     1098     2385     4409
+ NTTP:    49444    49233     7722
+ SMTP:    20484     4844    55533
+

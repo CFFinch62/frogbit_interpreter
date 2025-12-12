@@ -1,0 +1,19 @@
+
+// froglet
+
+// control/shift N :- append the selected text to a file
+
+set noteFile="notes.txt"
+
+unless fileExists noteFile
+  set output=""
+  output noteFile
+endif
+
+do
+  wait for key "ctrl+shift+N" minimised
+  input noteFile to noteText
+  write "--" to noteText
+  write selectedText to noteText
+  output noteFile from noteText
+loop

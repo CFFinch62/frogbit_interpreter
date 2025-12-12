@@ -1,0 +1,14 @@
+{
+    "name": "examples",
+    "version": "1.0.0",
+    "description": "Frogbit project: examples",
+    "main_file": "none",
+    "created_date": "2025-11-24T21:34:09.060119",
+    "pseudocode_version": "Frogbit",
+    "dependencies": [],
+    "settings": {
+        "auto_save": true,
+        "show_line_numbers": true,
+        "tab_size": 4
+    }
+}

@@ -1,0 +1,10 @@
+output "out.txt"
+for i = 1 to 6
+    write "before check"
+    set remainder = i - ((i / 2) * 2)
+    if remainder = 0 then
+        write "skipping"
+        again
+    endif
+    write i
+next i

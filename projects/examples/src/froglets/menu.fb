@@ -1,0 +1,50 @@
+
+// froglet
+
+// control/shift M :- popup menu
+
+// menu choices
+set choices=asLines "append;&Append|openurl;Open &URL|note;&Note"
+
+// file to append notes to
+set notes="notes.txt"
+
+// create notes file if necessary
+unless fileExists notes then
+  set output=""
+  output notes
+endif
+
+// main loop
+do
+
+  // wait for the hotkey
+  wait for key "ctrl+shift+M" minimised
+
+  // pop up a list for the user to choose from
+  choose menu item from choices atMousePointer trapCancel
+  again if chosenItem=""
+  // - the user pressed Cancel
+
+  // Append selection to clipboard
+  if chosenItem="append" then
+    set clipboard=clipboard selectedText
+
+  // Invoke selection as a URL
+  else if chosenItem="openurl" then
+    shell execute selectedText nowait
+
+  // Append selection to notes.txt
+  else if chosenItem="note" then
+    input notes
+    set output=input
+    write selectedText
+    write "--"
+    output notes
+
+  else
+    error "Unknown hotkey ?!"
+
+  endif
+
+loop

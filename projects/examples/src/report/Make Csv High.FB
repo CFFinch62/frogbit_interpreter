@@ -1,0 +1,26 @@
+
+// Extract comma-delimited data from a report
+// - high results only
+
+set limit=arg 1
+
+input "tests.prn"
+
+do while someLeft input
+  skip lines until line matches "~Results for ~(month) ~(year)"
+  skip lines until line contains "-----"
+  do while someLeft input
+    read
+    leave if line contains "-----"
+    error "unrecognised line" unless line matches "| ~(ages) | ~(test) | ~(result) |"
+    if result>limit then
+      write year "," month "," ages "," test "," result
+    endif
+  loop
+
+  // comment out the next line to make the program run faster
+  refresh
+
+loop
+
+output "tests.csv"

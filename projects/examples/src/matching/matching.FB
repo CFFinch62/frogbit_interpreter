@@ -1,0 +1,31 @@
+// example: the 'matches' operator
+
+
+input "example.ini"
+
+// 'section' keeps track of the current section
+set section=""
+
+// scan the .INI file ...
+for each line
+
+  // ignore blank lines
+  again if line=""
+
+  // extract section from "[...]" lines
+  if line matches "[~(section)]" then
+    // (nothing else to do � 'section' has been set)
+
+  // process "variable=value" lines
+  elseif line matches "~(variable)=~(value)" then
+    error "setting found before first section name" if section=""
+    write section ":" variable ":" value
+
+  else
+    error "unrecognised line: " line
+  endif
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next

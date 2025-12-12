@@ -1,0 +1,51 @@
+// Simpler Phase 2 Demo - Tests Features Without Requiring User Input
+// This version creates output automatically
+
+output "phase2_test_results.txt"
+
+write "=== Frogbit Phase 2 Feature Test ==="
+write ""
+
+// Test 1: SHELL EXECUTE with wait
+write "Test 1: Shell Execute (echo)"
+shell execute "echo" with "Hello from Frogbit!" wait
+write "✅ Shell execute completed"
+write ""
+
+// Test 2: SHELL EXECUTE creating a file
+write "Test 2: Shell Execute (touch file)"
+shell execute "touch" with "test_created_file.txt" wait
+write "✅ File created via shell execute"
+write ""
+
+// Test 3: SHELL EXECUTE with nowait
+write "Test 3: Shell Execute (nowait mode)"
+shell execute "sleep" with "0.1" nowait
+write "✅ Background command started"
+write ""
+
+// Test 4: SENDKEYS (basic)
+write "Test 4: Sendkeys"
+sendkeys "Test keyboard automation"
+write "✅ Sendkeys executed"
+write ""
+
+// Test 5: GET INPUT LINE (this will pop up a dialog)
+write "Test 5: Get Input Line (interactive)"
+get input line prompt "Enter your name (or leave blank):" into testName
+if testName = "" then
+    set testName = "Anonymous"
+endif
+write "Name entered: " testName
+write "✅ Get input line completed"
+write ""
+
+// Test 6: CHOOSE BUTTON
+write "Test 6: Choose Button (interactive)"
+choose button "Option A" or "Option B" title "Pick an option"
+write "Button chosen: " chosenButton
+write "✅ Choose button completed"
+write ""
+
+write "=== All Tests Complete ==="
+write "Check this file for results: phase2_test_results.txt"

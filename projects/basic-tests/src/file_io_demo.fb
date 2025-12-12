@@ -1,0 +1,21 @@
+// file_io_demo.fb
+// Demonstrates file I/O with automatic data directory resolution
+
+// This will read from data/sample_input.txt
+input "sample_input.txt"
+
+// This will write to data/output.txt
+output "output.txt"
+
+// Initialize line counter
+set lineNum = 0
+
+// Process each line
+for each line
+    // Add line number prefix
+    set lineNum = lineNum + 1
+    write "Line " lineNum ": " line
+next
+
+// Done!
+

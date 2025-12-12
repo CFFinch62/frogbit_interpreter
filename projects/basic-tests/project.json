@@ -1,0 +1,16 @@
+{
+    "name": "basic-tests",
+    "version": "1.0.0",
+    "description": "Frogbit project: basic-tests",
+    "main_file": "src/simple_dialog_test.fb",
+    "created_date": "2025-11-24T21:34:09.060119",
+    "language": "Frogbit",
+    "language_version": "1.01",
+    "data_directory": "data",
+    "dependencies": [],
+    "settings": {
+        "auto_save": true,
+        "show_line_numbers": true,
+        "tab_size": 4
+    }
+}

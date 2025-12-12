@@ -1,0 +1,22 @@
+
+// example: search .INI files
+
+set searchString=arg 1
+
+for each file "*.INI" in windowsDir
+
+  status "Processing " filePath " .."
+  input filePath
+  set section=""
+  for each line
+    if line matches "[~(section)]" then
+      //
+    elseif line contains searchString
+      write (fileOf filePath) " [" section "] " line
+    endif
+  next
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next

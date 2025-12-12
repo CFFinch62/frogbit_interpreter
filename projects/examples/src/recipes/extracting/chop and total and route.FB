@@ -1,0 +1,29 @@
+
+// remove sections looking like this :-
+
+//  Summary ...
+//  ...
+//  Total ...
+
+// - but also extract info from Total lines
+// - and route output to different files
+
+input "report.txt"
+
+do
+  copy lines until line beginsWith "Summary"
+  skip lines until line beginsWith "Total"
+  leave unless found
+  if line matches "Total for ~(town), ~(month) ~(year): ~(total)" then
+    write "--> " town ": " total " (" month " " year ")"
+    set outputFilename=town " " month " " year ".txt"
+    output outputFilename
+    set output=""
+  else
+    write "*** unrecognised total line: " line
+  endif
+
+  // comment out the next line to make the program run faster
+  refresh
+
+loop

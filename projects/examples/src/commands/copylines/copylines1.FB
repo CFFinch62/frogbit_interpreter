@@ -1,0 +1,15 @@
+
+// example: copy lines
+
+// remove separator lines and stop
+// when a terminator line is read
+
+
+// input the data file
+input "data.in" to data
+
+// copy the wanted lines to the report
+copy lines from data to report where not (line beginsWith "--") until line contains "***END***"
+
+// output the report file
+output "data.out" from report

@@ -1,0 +1,9 @@
+
+// froglet
+
+// control/shift C :- append selected text to clipboard
+
+do
+  wait for key "ctrl+shift+C" minimised
+  set clipboard=clipboard selectedText
+loop

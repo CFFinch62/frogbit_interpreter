@@ -1,0 +1,17 @@
+
+(lines without an equals sign are ignored)
+
+If you run 'expand.fb' and press control/shift E
+it will look up either the word before the cursor
+(or the selected text if any) in this file and
+replace it with the definition.
+
+For example, run Notepad, type fn and press
+control/shift E.
+
+Any "~"s in a line are replaced by line-breaks.
+
+fn=Jane
+ln=Smith
+em=jane@someplace.com
+ad=124 Abberley Road~Southgate~S1 4FH

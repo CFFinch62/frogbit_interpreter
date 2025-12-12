@@ -1,0 +1,18 @@
+
+// froglet
+
+// control/shift 1-5 :- copy selected text to memory 1-5
+// control/alt   1-5 :- replace selected text by memory 1-5
+
+set keys=asLines "ctrl+shift+1|ctrl+alt+1|ctrl+shift+2|ctrl+alt+2|ctrl+shift+3|ctrl+alt+3|ctrl+shift+4|ctrl+alt+4|ctrl+shift+5|ctrl+alt+5"
+
+do
+  wait for key keys minimised
+  if hotkey matches "ctrl+shift+~(n)"
+    set memory[n]=selectedText
+  else if hotkey matches "ctrl+alt+~(n)"
+    set selectedText=memory[n]
+  else
+    error "Unknown hotkey ?!"
+  endif
+loop

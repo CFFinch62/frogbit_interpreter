@@ -1,0 +1,74 @@
+
+// froglet
+
+// F11 :- popup a list of 'favourite' files
+// (they don't have to be files .. see Notes)
+
+do
+
+  set exit=""
+
+  // input favourites
+  input (arg 1) default "faves.txt"
+
+  // parse them
+  set favesList=""
+  for each line
+
+    if (trim line)<>"" then
+
+      if line beginsWith "//" then
+        // it's just a comment line
+
+      else if line matches "~(c) ~(text)" then
+        write c " " text ";" text to favesList
+
+      else if line="-" then
+        write "-" to favesList
+
+      else
+        error "unknown line in faves.txt: " line
+
+      endif
+    endif
+  next
+
+  do
+
+    set exit=""
+
+    // wait for the hotkey
+    wait for key "F11" minimised
+
+    // offer the user the menu of favourites to select from
+    choose menu item from favesList trapCancel atMousePointer
+    again if chosenItem=""
+    // .. they pressed Cancel
+
+    // replace the selected text by the chosen 'favourite' ..
+    if chosenItem matches "t ~(text)" then
+      set selectedText=text
+
+    // execute the file ..
+    else if chosenItem matches "x ~(file)" then
+      shell execute file nowait
+
+    // type the keys ..
+    else if chosenItem matches "k ~(keys)" then
+      sendkeys keys
+
+    // restart this program
+    else if chosenItem matches "r ~" then
+      set exit="reset"
+
+    // quit this program
+    else if chosenItem matches "q ~" then
+      set exit="quit"
+
+    else
+      error "unknown return from menu"
+    endif
+
+  loop until exit<>""
+
+loop until exit="quit"

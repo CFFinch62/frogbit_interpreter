@@ -1,0 +1,29 @@
+{
+    "editor": {
+        "font_family": "MesloLGS NF",
+        "font_size": 14,
+        "background_color": "#000066",
+        "text_color": "#f9f06b"
+    },
+    "output": {
+        "font_family": "MesloLGS NF",
+        "font_size": 12,
+        "background_color": "#1e1e1e",
+        "text_color": "#90ee90"
+    },
+    "input_preview": {
+        "font_family": "Courier New",
+        "font_size": 9,
+        "background_color": "#2B2B2B",
+        "text_color": "#E0E0E0"
+    },
+    "output_preview": {
+        "font_family": "Courier New",
+        "font_size": 9,
+        "background_color": "#2B2B2B",
+        "text_color": "#90EE90"
+    },
+    "layout": {
+        "console_position": "bottom"
+    }
+}

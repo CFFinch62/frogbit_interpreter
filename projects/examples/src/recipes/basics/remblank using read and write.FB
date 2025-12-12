@@ -1,0 +1,15 @@
+
+// remove blank lines
+
+input "data.in"
+
+for each line
+
+  if line<>"" then
+    write
+  endif
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next

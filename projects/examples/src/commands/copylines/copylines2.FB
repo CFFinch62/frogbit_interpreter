@@ -1,0 +1,20 @@
+
+// example: using read and write instead of copy lines
+
+// input the data file
+input "data.in" to data
+
+// copy the wanted lines to the report
+for each line from data
+  leave if line contains "***END***"
+  unless line beginsWith "--"
+    write to report
+  endif
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next
+
+// output the report file
+output "data.out" from report

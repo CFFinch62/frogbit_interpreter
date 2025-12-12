@@ -1,0 +1,18 @@
+
+// example: skip lines
+
+
+// input the data file
+input "data.in" to data
+
+// skip the unwanted lines
+for each line from data
+  leave if line beginsWith "=="
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next
+
+// copy the rest of the data to the report file
+copy lines from data to report

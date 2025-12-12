@@ -1,0 +1,16 @@
+
+// examples: scanning
+
+// show first non-blank line of all
+// .TXT files in your windows directory
+
+
+for each file "*.TXT" in windowsDir
+  input filePath
+  skip lines until line<>""
+  write filePath ": " line
+
+  // comment out the next line to make the program run faster
+  refresh
+
+next

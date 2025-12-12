@@ -1,0 +1,21 @@
+
+// a line beginning with ...
+//
+//  t: sets text in a window
+//  k: types keystrokes
+//  x: executes a program or document
+//  r: reloads this file and restarts
+//  q: quits the program
+
+t My Organisation
+t My Name
+t me@myhost.com
+t http://www.myhost.com/
+-
+// this is handy in Notepad ..
+k {alt+S}F
+-
+x faves.txt
+-
+r Restart!
+q Quit!!

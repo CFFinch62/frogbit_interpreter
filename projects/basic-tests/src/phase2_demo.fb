@@ -1,0 +1,73 @@
+// Frogbit Phase 2 Interactive Feature Demo
+// This demonstrates all new dialog and system commands
+
+// Header message
+shell execute "echo" with "=== Frogbit Phase 2 Feature Demo ===" wait
+
+// 1. GET INPUT LINE - Simple text input
+get input line prompt "What is your name?" into userName
+output "demo_output.txt"
+write "Hello, " userName "!"
+
+// 2. CHOOSE LIST - Select from options
+set favoriteColors = ["Red", "Blue", "Green", "Yellow", "Purple"]
+choose list item from favoriteColors title "What's your favorite color?"
+write userName "'s favorite color is: " chosenItem
+
+// 3. CHOOSE BUTTON - Yes/No decision
+choose button "Continue" or "Skip" title "Want to select a file?"
+
+if chosenButton = "Continue" then
+    // 4. CHOOSE INPUT - File selection
+    choose input "*.txt" title "Select a text file to view"
+    
+    if chosenFile <> "" then
+        write "You selected: " chosenFile
+        
+        // Read and display first few lines of the file
+        input chosenFile to selectedFile
+        set lineCount = 0
+        
+        for each line from selectedFile
+            set lineCount = lineCount + 1
+            write "Line " lineCount ": " line
+            leave if lineCount = 5
+        next
+        
+        // 5. CHOOSE OUTPUT - Save results
+        choose button "Yes" or "No" title "Save the output?"
+        
+        if chosenButton = "Yes" then
+            choose output defaultExt ".txt" title "Save results as"
+            write "Output would be saved to: " chosenFile
+        endif
+    else
+        write "No file selected."
+    endif
+else
+    write "Skipped file selection."
+endif
+
+// 6. SHELL EXECUTE - Run a system command (wait)
+write ""
+write "Running system command (ls -la)..."
+shell execute "ls" with "-la" wait
+write "Command completed!"
+
+// 7. SHELL EXECUTE - Background command (nowait)
+write ""
+write "Starting background sleep command..."
+shell execute "sleep" with "2" nowait
+write "Sleep started in background (not waiting)"
+
+// 8. SENDKEYS - Basic automation (placeholder)
+write ""
+sendkeys "This is a test of sendkeys"
+
+// Final message
+write ""
+write "=== Demo Complete! ==="
+write "Check demo_output.txt for results"
+
+// Show summary
+choose button "OK" title "Demo finished! Check demo_output.txt for results."
